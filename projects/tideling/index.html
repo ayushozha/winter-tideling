@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#042426"><title>Tideling · A puzzle for two shadows</title>
+<link rel="stylesheet" href="style.css"><link rel="preload" href="assets/pond.png" as="image">
+<main>
+<header>
+<h1><svg viewBox="0 0 72 53" aria-hidden="true"><path fill="currentColor" d="M45 2C25 7 30 34 52 26A16 16 0 1 1 45 2"/><g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M27 33C13 34 10 41 37 41S57 33 48 33M19 31C-8 35-3 49 36 49S81 35 55 31"/></g></svg>Tideling</h1>
+<button id="picker" aria-label="Choose a crossing" aria-haspopup="dialog"><b id="n">01</b> <span id="name">The shallows</span><span class="caret">⌄</span></button>
+<aside><span id="count">Moves <b id="moves">00</b></span>
+<button id="audio" class="rim" aria-label="Sound" aria-pressed="true" title="Sound"><svg viewBox="0 0 28 28"><path d="M4 11H9L15 5V23L9 17H4Z" fill="currentColor"/><path id="waves" d="M19 10Q23 14 19 18M22 6Q30 14 22 22"/><path id="off" d="M19 10L26 18M19 18L26 10"/></svg></button>
+<button id="restart" title="Restart (R)" aria-label="Restart" class="rim"><svg viewBox="0 0 28 28"><path d="M5 11A9 9 0 1 1 6 19M5 5V11H11"/></svg></button>
+<button id="help" class="rim" aria-label="How to play" aria-haspopup="dialog">?</button>
+</aside></header>
+<div id="field">
+<canvas width="1400" height="960" id="board" tabindex="0" role="img" aria-label="Pond"></canvas>
+</div>
+<footer>
+<p id="message" aria-live="polite"></p>
+<nav aria-label="Play">
+<button id="wait" title="Wait one turn"><i></i>Wait</button>
+<button id="undo" title="Undo (Z)"><span aria-hidden="true">↶</span> Undo</button>
+<button id="hint" title="Show a hint">Hint</button>
+</nav>
+<div id="pad"><button data-key="up" aria-label="Up">↑</button><button data-key="left" aria-label="Left">←</button><button data-key="down" aria-label="Down">↓</button><button data-key="right" aria-label="Right">→</button></div>
+<small id="keys">Arrows or WASD to move <em>·</em> Space to wait <em>·</em> Z to undo</small>
+</footer>
+</main>
+<dialog id="guide"><button class="close" aria-label="Close">×</button>
+<h2>Two shadows</h2>
+<p>Use the arrows, WASD, swipe or tap a neighboring stone. Your blue echo follows the same path three turns later.</p>
+<p>Step on the <b>sun</b>. Enter the arch exactly three turns later. Wait counts as one turn in place.</p>
+<p>Gather every <b>firefly</b> on the way. Enter a blue bridge on the turn your echo touches the <b>moon</b>. Once across, you can walk off it freely.</p>
+<p>Undo with Z, restart with R. A hint gives the next move on a shortest path from here. Choose any crossing from the title.</p>
+<details><summary>Credits and tools</summary><p>Built for Howl.jam’s Echo theme. OpenAI Codex designed, coded and tested the game, including the puzzles, characters and sounds. OpenAI ImageGen created the reference concept and pond painting. Source Serif 4 and Inter use the SIL Open Font License. Film made with Motion Studio and OpenAI Sound narration.</p><a href="https://winterlabs.srv1165436.hstgr.cloud/tideling/watch.html" target="_blank" rel="noopener">Watch the short film ↗</a></details></dialog>
+<dialog id="menu"><button class="close" aria-label="Close">×</button><h2>The crossings</h2>
+<div id="levels"></div><p id="summary"></p></dialog>
+<dialog id="clear"><button class="close" aria-label="Close">×</button>
+<div class="glint">✧</div><h2 id="cleared">Across the water</h2><p id="result"></p>
+<button id="advance" class="bright">Next crossing →</button><button id="replay">Replay</button>
+</dialog>
+<script type="module" src="game.mjs"></script></html>
