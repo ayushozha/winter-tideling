@@ -1,0 +1,17 @@
+{
+  "name": "winter-tideling",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A fox crosses flooded ruins with a spirit that repeats its steps three turns later.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/tideling/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/tideling/game.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py tideling"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
